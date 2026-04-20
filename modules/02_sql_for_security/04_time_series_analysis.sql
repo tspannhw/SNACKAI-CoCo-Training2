@@ -49,8 +49,8 @@ SET sla_medium_days  = 30;   -- SLA: medium vulns must be fixed in 30 days
 SELECT
     DATE_TRUNC('day', incident_timestamp)   AS incident_date,
     COUNT(*)                                AS total_incidents,
-    COUNT(CASE WHEN severity = 'CRITICAL' THEN 1 END) AS critical_count,
-    COUNT(CASE WHEN severity = 'HIGH' THEN 1 END)     AS high_count
+    COUNT(CASE WHEN severity = 'Critical' THEN 1 END) AS critical_count,
+    COUNT(CASE WHEN severity = 'High' THEN 1 END)     AS high_count
 FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
 WHERE incident_timestamp BETWEEN $analysis_start AND $analysis_end
 GROUP BY 1

@@ -34,7 +34,7 @@ SELECT
     incident_timestamp,
     status
 FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
-WHERE severity = 'CRITICAL'
+WHERE severity = 'Critical'
 ORDER BY incident_timestamp DESC;
 
 

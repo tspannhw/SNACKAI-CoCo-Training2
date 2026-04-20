@@ -49,7 +49,7 @@ WITH ranked_incidents AS (
             ORDER BY incident_timestamp DESC
         ) AS rn
     FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
-    WHERE severity = 'CRITICAL'
+    WHERE severity = 'Critical'
       AND incident_timestamp BETWEEN $analysis_start AND $analysis_end
 )
 SELECT
@@ -141,8 +141,8 @@ WITH severity_sequence AS (
 )
 SELECT *
 FROM severity_sequence
-WHERE severity = 'MEDIUM'
-  AND next_severity IN ('HIGH', 'CRITICAL')
+WHERE severity = 'Medium'
+  AND next_severity IN ('High', 'Critical')
 ORDER BY incident_timestamp DESC;
 
 -- =============================================================================

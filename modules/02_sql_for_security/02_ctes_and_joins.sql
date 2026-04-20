@@ -167,7 +167,7 @@ INNER JOIN ANALYTICS_DEV_DB.STAGING.VULNERABILITIES v
     ON iv.vuln_id = v.vuln_id
 INNER JOIN ANALYTICS_DEV_DB.STAGING.ASSETS a
     ON v.asset_id = a.asset_id
-WHERE si.severity = 'CRITICAL'
+WHERE si.severity = 'Critical'
   AND a.criticality = 'CRITICAL'
 ORDER BY v.cvss_score DESC;
 

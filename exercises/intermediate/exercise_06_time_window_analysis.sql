@@ -37,7 +37,7 @@ SET analysis_start = DATEADD('day', -$lookback_days, CURRENT_DATE());
 
 -- ─────────────────────────────────────────────────────────────────────────────
 -- TASK 2: Calculate Mean Time to Resolve (MTTR) for resolved incidents.
--- HINT: Filter WHERE status = 'CLOSED' AND closed_at IS NOT NULL.
+-- HINT: Filter WHERE status IN ('Resolved', 'Contained') AND closed_at IS NOT NULL.
 --       Use DATEDIFF('hour', incident_timestamp, closed_at) for each row.
 --       Then compute AVG, MEDIAN, MIN, MAX of that duration.
 -- ─────────────────────────────────────────────────────────────────────────────

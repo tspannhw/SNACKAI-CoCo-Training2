@@ -35,11 +35,11 @@ SET report_end   = CURRENT_DATE();
 WITH incident_metrics AS (
     SELECT
         COUNT(*)                                        AS total_incidents,
-        COUNT(CASE WHEN severity = 'CRITICAL' THEN 1 END)
+        COUNT(CASE WHEN severity = 'Critical' THEN 1 END)
                                                         AS critical_incidents,
-        COUNT(CASE WHEN status = 'CLOSED' THEN 1 END)  AS resolved_incidents,
+        COUNT(CASE WHEN status IN ('Resolved', 'Contained') THEN 1 END)  AS resolved_incidents,
         ROUND(AVG(CASE
-            WHEN status = 'CLOSED' AND closed_at IS NOT NULL
+            WHEN status IN ('Resolved', 'Contained') AND closed_at IS NOT NULL
             THEN DATEDIFF('hour', incident_timestamp, closed_at)
         END), 1)                                        AS avg_mttr_hours,
         COUNT(DISTINCT user_id)                         AS active_analysts

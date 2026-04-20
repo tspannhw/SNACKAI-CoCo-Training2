@@ -166,7 +166,7 @@ incident_stats AS (
     SELECT
         user_id,
         COUNT(*)                                                    AS user_incident_count,
-        SUM(CASE WHEN severity IN ('CRITICAL', 'HIGH')
+        SUM(CASE WHEN severity IN ('Critical', 'High')
                  THEN 1 ELSE 0 END)                                AS critical_high_incidents
     FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
     GROUP BY user_id
@@ -325,9 +325,9 @@ asset_incidents AS (
     SELECT
         affected_asset                                               AS asset_id,
         COUNT(*)                                                     AS total_incidents,
-        SUM(CASE WHEN severity IN ('CRITICAL', 'HIGH')
+        SUM(CASE WHEN severity IN ('Critical', 'High')
                  THEN 1 ELSE 0 END)                                 AS critical_high_incidents,
-        SUM(CASE WHEN status = 'OPEN'
+        SUM(CASE WHEN status = 'Open'
                  THEN 1 ELSE 0 END)                                 AS open_incidents
     FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
     GROUP BY affected_asset
@@ -431,13 +431,13 @@ CREATE OR REPLACE VIEW ANALYTICS_DEV_DB.STAGING.VW_EXECUTIVE_DASHBOARD AS
 WITH incident_kpis AS (
     SELECT
         COUNT(*)                                                     AS total_incidents,
-        SUM(CASE WHEN status = 'OPEN' AND severity = 'CRITICAL'
+        SUM(CASE WHEN status = 'Open' AND severity = 'Critical'
                  THEN 1 ELSE 0 END)                                 AS open_critical_incidents,
-        SUM(CASE WHEN status = 'OPEN' AND severity IN ('CRITICAL', 'HIGH')
+        SUM(CASE WHEN status = 'Open' AND severity IN ('Critical', 'High')
                  THEN 1 ELSE 0 END)                                 AS open_critical_high_incidents,
-        SUM(CASE WHEN status = 'OPEN'
+        SUM(CASE WHEN status = 'Open'
                  THEN 1 ELSE 0 END)                                 AS total_open_incidents,
-        SUM(CASE WHEN status = 'CLOSED'
+        SUM(CASE WHEN status IN ('Resolved', 'Contained')
                  THEN 1 ELSE 0 END)                                 AS total_closed_incidents,
         AVG(CASE WHEN closed_at IS NOT NULL
                  THEN DATEDIFF('HOUR', created_at, closed_at)

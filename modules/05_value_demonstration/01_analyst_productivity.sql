@@ -99,9 +99,9 @@ WITH analyst_metrics AS (
     SELECT
         user_id,
         COUNT(*)                                        AS total_incidents,
-        COUNT(CASE WHEN status = 'CLOSED' THEN 1 END)  AS resolved_incidents,
+        COUNT(CASE WHEN status IN ('Resolved', 'Contained') THEN 1 END)  AS resolved_incidents,
         AVG(CASE
-            WHEN status = 'CLOSED' AND closed_at IS NOT NULL
+            WHEN status IN ('Resolved', 'Contained') AND closed_at IS NOT NULL
             THEN DATEDIFF('hour', incident_timestamp, closed_at)
         END)                                            AS avg_hours_to_close
     FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS

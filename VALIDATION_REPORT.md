@@ -107,6 +107,9 @@
 | 2 | `SNOWFLAKE.CORTEX.AI_SUMMARIZE` not found | `modules/03_ai_threat_intel/03_ai_summarize.sql` | Function name is `SUMMARIZE`, not `AI_SUMMARIZE` | Replaced all 7 function calls + updated notebook |
 | 3 | `manage.sh test` parsing failure | `manage.sh:220` | `tail -1` captured table border, not data row | Changed to `grep -E '^\| [0-9]'` pattern extraction |
 | 4 | `vulnerability_id` column not found | `modules/01_platform_foundations/03_schema_exploration.sql` | Column is `vuln_id` in both VULNERABILITIES and INCIDENT_VULNERABILITIES | Fixed 6 references + `discovered_at` → `discovered_date` |
+| 5 | Incident severity/status UPPERCASE mismatch | Views, modules 4-5, answer keys, exercises | Data was UPPERCASE but SQL used mixed-case | Normalized incident data to mixed-case; updated views and module files |
+| 6 | `closed_at` all NULL — MTTR returns nothing | `ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS` | No resolution timestamps in training data | Populated 142 rows (Resolved + some Contained) with realistic offsets |
+| 7 | Network source_ips all unique — beaconing exercise empty | `ANALYTICS_DEV_DB.STAGING.NETWORK_TRAFFIC` | 2000 unique IPs, HAVING > 10 returns 0 | Added ~15% IP reuse to create detectable patterns |
 
 ---
 

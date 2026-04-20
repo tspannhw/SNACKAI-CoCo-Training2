@@ -66,11 +66,13 @@ Snapshot from live training data:
 | Open Critical Incidents | 10 |
 | Open Critical+High Incidents | 36 |
 | Total Open Incidents | 106 |
+| Total Resolved/Contained | 200 |
+| Avg Resolution Hours (MTTR) | 33.5 |
 | Total Vulnerabilities | 1,056 |
 | Mean CVSS Score | 9.05 |
 | Total Anomalies | 790 |
 | Mean Anomaly Risk Score | 55.18 |
-| High-Risk Anomalies (>70) | 196 |
+| High-Risk Anomalies (>80) | 196 |
 | Total Assets | 518 |
 | Non-Compliant Assets | 387 |
 | Critical Assets | 111 |
@@ -129,3 +131,6 @@ Snapshot from live training data:
 | `tail -1` captures table border instead of data row | `manage.sh:220` | Changed to `grep -E '^\| [0-9]'` + `sed` extraction |
 | `SNOWFLAKE.CORTEX.AI_SUMMARIZE` does not exist | `modules/03_ai_threat_intel/03_ai_summarize.sql`, `notebooks/03_ai_threat_intel.ipynb` | Renamed to `SNOWFLAKE.CORTEX.SUMMARIZE` (7 SQL + 1 notebook call) |
 | `vulnerability_id` invalid identifier | `modules/01_platform_foundations/03_schema_exploration.sql` | Fixed to `vuln_id` (6 refs) + `discovered_at` → `discovered_date` |
+| Incident severity/status all UPPERCASE | All training tables, views, modules | Normalized incidents to mixed-case; updated views and 6 module files |
+| `closed_at` NULL for all 499 rows | `ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS` | Populated closed_at for 142 Resolved/Contained incidents with realistic MTTR |
+| Network source_ips all unique (2000) | `ANALYTICS_DEV_DB.STAGING.NETWORK_TRAFFIC` | Added IP reuse (~15%) so beaconing detection exercise returns results |
