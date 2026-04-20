@@ -1,0 +1,146 @@
+# ===========================================================================
+# Credentials, secrets, and authentication
+# CRITICAL: Never commit credentials to version control
+# ===========================================================================
+.env
+.env.*
+.env.local
+.env.development
+.env.production
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.cer
+*.crt
+*.der
+credentials.json
+credentials.yaml
+credentials.yml
+snowflake_creds.*
+rsa_key.*
+rsa_key_*
+*_rsa
+*_rsa.pub
+*.secret
+token.json
+service_account.json
+config/secrets/
+
+# Snowflake CLI and connection configs
+.snow/
+connections.toml
+config.toml
+snowsql_config
+.snowsql/
+
+# ===========================================================================
+# Python
+# ===========================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+ENV/
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+*.whl
+pip-log.txt
+pip-delete-this-directory.txt
+.mypy_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# ===========================================================================
+# Node / React dashboard
+# ===========================================================================
+node_modules/
+.npm
+.eslintcache
+.parcel-cache
+*.tsbuildinfo
+.next/
+out/
+modules/04_dashboards_and_reports/dashboard/node_modules/
+modules/04_dashboards_and_reports/dashboard/build/
+modules/04_dashboards_and_reports/dashboard/.env
+modules/04_dashboards_and_reports/dashboard/.env.*
+package-lock.json
+yarn.lock
+
+# ===========================================================================
+# IDE and editor files
+# ===========================================================================
+.idea/
+.vscode/
+*.swp
+*.swo
+*.swn
+*~
+*.bak
+*.orig
+*.rej
+\#*\#
+.#*
+
+# ===========================================================================
+# Jupyter / Snowflake Notebooks
+# ===========================================================================
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# ===========================================================================
+# Backups created by manage.sh
+# ===========================================================================
+backups/
+*.backup
+*.bak
+
+# ===========================================================================
+# OS-specific files
+# ===========================================================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ===========================================================================
+# Runtime and process files
+# ===========================================================================
+.dashboard.pid
+*.pid
+*.log
+logs/
+*.tmp
+tmp/
+
+# ===========================================================================
+# Data exports and query results (may contain sensitive data)
+# ===========================================================================
+*.csv
+*.tsv
+*.xlsx
+*.parquet
+*.avro
+*.json.gz
+data_exports/
+query_results/
+!package.json
+!tsconfig.json
