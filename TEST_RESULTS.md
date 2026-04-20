@@ -128,3 +128,4 @@ Snapshot from live training data:
 | `risk_indicators != '[]'` — comparing ARRAY to VARCHAR | `setup/01_create_training_views.sql:158` | Changed to `ARRAY_SIZE(risk_indicators) > 0` |
 | `tail -1` captures table border instead of data row | `manage.sh:220` | Changed to `grep -E '^\| [0-9]'` + `sed` extraction |
 | `SNOWFLAKE.CORTEX.AI_SUMMARIZE` does not exist | `modules/03_ai_threat_intel/03_ai_summarize.sql`, `notebooks/03_ai_threat_intel.ipynb` | Renamed to `SNOWFLAKE.CORTEX.SUMMARIZE` (7 SQL + 1 notebook call) |
+| `vulnerability_id` invalid identifier | `modules/01_platform_foundations/03_schema_exploration.sql` | Fixed to `vuln_id` (6 refs) + `discovered_at` → `discovered_date` |

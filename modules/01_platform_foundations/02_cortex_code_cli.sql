@@ -195,7 +195,7 @@ DESCRIBE USER CURRENT_USER();
 -- Ask Cortex Code to explain a complex query:
 --
 --   > Explain this query:
---   > SELECT a.asset_name, COUNT(v.vulnerability_id) AS vuln_count
+--   > SELECT a.asset_name, COUNT(v.vuln_id) AS vuln_count
 --   > FROM ANALYTICS_DEV_DB.STAGING.ASSETS a
 --   > JOIN ANALYTICS_DEV_DB.STAGING.VULNERABILITIES v ON a.asset_id = v.asset_id
 --   > GROUP BY a.asset_name ORDER BY vuln_count DESC LIMIT 10
@@ -269,7 +269,7 @@ DESCRIBE USER CURRENT_USER();
 --
 --   # Export critical vulns to CSV for a report
 --   snow sql -q "
---     SELECT vulnerability_id, severity, description, asset_id
+--     SELECT vuln_id, severity, description, asset_id
 --     FROM ANALYTICS_DEV_DB.STAGING.VULNERABILITIES
 --     WHERE severity = 'CRITICAL'
 --   " -c training --format csv > critical_vulns_report.csv

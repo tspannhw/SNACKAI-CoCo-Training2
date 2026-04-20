@@ -106,6 +106,7 @@
 | 1 | `risk_indicators != '[]'` type mismatch | `setup/01_create_training_views.sql:158` | Comparing ARRAY column to VARCHAR literal | Changed to `ARRAY_SIZE(risk_indicators) > 0` |
 | 2 | `SNOWFLAKE.CORTEX.AI_SUMMARIZE` not found | `modules/03_ai_threat_intel/03_ai_summarize.sql` | Function name is `SUMMARIZE`, not `AI_SUMMARIZE` | Replaced all 7 function calls + updated notebook |
 | 3 | `manage.sh test` parsing failure | `manage.sh:220` | `tail -1` captured table border, not data row | Changed to `grep -E '^\| [0-9]'` pattern extraction |
+| 4 | `vulnerability_id` column not found | `modules/01_platform_foundations/03_schema_exploration.sql` | Column is `vuln_id` in both VULNERABILITIES and INCIDENT_VULNERABILITIES | Fixed 6 references + `discovered_at` → `discovered_date` |
 
 ---
 

@@ -395,18 +395,18 @@ LIMIT 10;
 -- Check for NULL values in VULNERABILITIES critical columns.
 SELECT
     COUNT(*)                                              AS total_rows,
-    COUNT(*) - COUNT(vulnerability_id)                    AS null_vuln_id,
+    COUNT(*) - COUNT(vuln_id)                             AS null_vuln_id,
     COUNT(*) - COUNT(severity)                            AS null_severity,
     COUNT(*) - COUNT(asset_id)                            AS null_asset_id,
-    COUNT(*) - COUNT(discovered_at)                       AS null_discovered_at
+    COUNT(*) - COUNT(discovered_date)                     AS null_discovered_date
 FROM ANALYTICS_DEV_DB.STAGING.VULNERABILITIES;
 
 -- Check for duplicate vulnerability IDs.
 SELECT
-    vulnerability_id,
+    vuln_id,
     COUNT(*) AS duplicate_count
 FROM ANALYTICS_DEV_DB.STAGING.VULNERABILITIES
-GROUP BY vulnerability_id
+GROUP BY vuln_id
 HAVING COUNT(*) > 1
 ORDER BY duplicate_count DESC
 LIMIT 10;
@@ -422,12 +422,12 @@ LEFT JOIN ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS si
     ON iv.incident_id = si.incident_id
 WHERE si.incident_id IS NULL;
 
--- Orphaned incident_vulnerabilities: vulnerability_id in bridge but not in vulnerabilities.
+-- Orphaned incident_vulnerabilities: vuln_id in bridge but not in vulnerabilities.
 SELECT COUNT(*) AS orphaned_vuln_links
 FROM ANALYTICS_DEV_DB.STAGING.INCIDENT_VULNERABILITIES iv
 LEFT JOIN ANALYTICS_DEV_DB.STAGING.VULNERABILITIES v
-    ON iv.vulnerability_id = v.vulnerability_id
-WHERE v.vulnerability_id IS NULL;
+    ON iv.vuln_id = v.vuln_id
+WHERE v.vuln_id IS NULL;
 
 -- Orphaned incident_anomalies: anomaly_id in bridge but not in anomalies.
 SELECT COUNT(*) AS orphaned_anomaly_links
@@ -453,7 +453,7 @@ UNION ALL
 SELECT 'SECURITY_INCIDENTS', 'incident_type', COUNT(DISTINCT incident_type)
 FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
 UNION ALL
-SELECT 'VULNERABILITIES', 'vulnerability_id', COUNT(DISTINCT vulnerability_id)
+SELECT 'VULNERABILITIES', 'vuln_id', COUNT(DISTINCT vuln_id)
 FROM ANALYTICS_DEV_DB.STAGING.VULNERABILITIES
 UNION ALL
 SELECT 'VULNERABILITIES', 'severity', COUNT(DISTINCT severity)
