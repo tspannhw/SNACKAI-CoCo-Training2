@@ -283,7 +283,7 @@ WITH base_incidents AS (
         severity,
         status
     FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
-    WHERE severity IN ('CRITICAL', 'HIGH')
+    WHERE severity IN ('Critical', 'High')
       AND description IS NOT NULL
     LIMIT 5
 ),

@@ -153,7 +153,7 @@ DESCRIBE USER CURRENT_USER();
 --   snow sql -q "
 --     SELECT incident_id, severity, status, created_at
 --     FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
---     WHERE severity = 'CRITICAL'
+--     WHERE severity = 'Critical'
 --   " -c training --format csv > critical_incidents.csv
 
 
@@ -251,7 +251,7 @@ DESCRIBE USER CURRENT_USER();
 --
 --   alias sf="snow sql -c training -q"
 --   alias sf-incidents='snow sql -c training -q "SELECT severity, COUNT(*) cnt FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS GROUP BY severity ORDER BY cnt DESC"'
---   alias sf-critical='snow sql -c training -q "SELECT * FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS WHERE severity = '\''CRITICAL'\'' ORDER BY created_at DESC LIMIT 20"'
+--   alias sf-critical='snow sql -c training -q "SELECT * FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS WHERE severity = '\''Critical'\'' ORDER BY created_at DESC LIMIT 20"'
 --
 -- Usage:
 --   sf "SELECT COUNT(*) FROM ANALYTICS_DEV_DB.STAGING.NETWORK_TRAFFIC"
