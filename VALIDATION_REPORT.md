@@ -111,6 +111,8 @@
 | 6 | `closed_at` all NULL — MTTR returns nothing | `ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS` | No resolution timestamps in training data | Populated 142 rows (Resolved + some Contained) with realistic offsets |
 | 7 | Network source_ips all unique — beaconing exercise empty | `ANALYTICS_DEV_DB.STAGING.NETWORK_TRAFFIC` | 2000 unique IPs, HAVING > 10 returns 0 | Added ~15% IP reuse to create detectable patterns |
 | 8 | Exercise hints use UPPERCASE for incident severity | `exercise_01`, `exercise_08` | Hints referenced `'CRITICAL'` but data is now mixed-case `'Critical'` | Updated hints to match actual data values |
+| 9 | `action = 'BLOCKED'` returns 0 rows | 11 SQL files + 1 notebook | NETWORK_TRAFFIC action values are `ALLOW` and `BLOCK`, not `BLOCKED` | Fixed all 12 instances to `'BLOCK'` |
+| 10 | OSINT_THREAT_IPS IP range mismatch | OSINT correlation queries | OSINT_THREAT_IPS contains external IPs (2.x, 185.x) while NETWORK_TRAFFIC uses internal 10.x ranges | Known limitation: OSINT→traffic joins return 0 rows. New TI modules use OSINT_THREAT_IPS for feed analysis (not traffic joins) |
 
 ---
 

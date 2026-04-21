@@ -10,9 +10,13 @@
 | Morning 1 | Module 1: Platform Foundations | Snowflake navigation, Cortex Code CLI, data lake tour |
 | Morning 2 | Module 2: SQL for Security | Queries, joins, CTEs, window functions, time-series, query plans |
 | Lunch | -- | -- |
-| Afternoon 1 | Module 3: AI Threat Intelligence | AI_CLASSIFY, AI_EXTRACT, SUMMARIZE, AI_COMPLETE |
-| Afternoon 2 | Module 4: Dashboards & Reports | KPI views, executive metrics, React dashboard |
-| Afternoon 3 | Module 5: Value Demonstration | ROI metrics, productivity tracking, AI-generated leadership reports |
+| Afternoon 1 | Module 3A: TI Fundamentals | Intelligence lifecycle, IOC taxonomy, MITRE ATT&CK, Kill Chain, Diamond Model |
+| Afternoon 2 | Module 3B: Geopolitical Threat Intel | Country risk profiling, geo-enrichment, regional threat landscape |
+| Afternoon 2 | Exercise 5B: TI Deep Dive | IOC inventory, OSINT overlap, risk ranking, TTP classification |
+| Afternoon 3 | Module 3C: OSINT Analysis + AI Functions | Feed quality, URL analysis, vuln intel, AI_CLASSIFY/EXTRACT/SENTIMENT/COMPLETE |
+| Afternoon 3 | Exercise 8: AI Threat Triage | AI triage pipeline (existing) |
+| Afternoon 4 | Module 4 + 5: Dashboards & Value Demo | KPI views, executive metrics, ROI, hunt queries |
+| Afternoon 4 | Exercise 10: TI Analyst Capstone | IOC enrichment, ATT&CK matrix, OSINT briefing, actor profiling, exec assessment |
 
 ---
 
@@ -78,13 +82,67 @@
 
 ---
 
-# Module 3: AI-Powered Threat Intelligence
+# Module 3A: Threat Intelligence Fundamentals (NEW)
 
 ## Learning Objectives
-- Auto-triage incidents using AI_CLASSIFY
-- Extract IOCs from unstructured text using AI_EXTRACT
-- Generate executive briefings using SUMMARIZE
-- Create threat narratives using AI_COMPLETE
+- Understand the intelligence lifecycle (Direction→Collection→Processing→Analysis→Dissemination)
+- Classify IOC types and assess confidence scoring
+- Map threats to MITRE ATT&CK tactics using Cortex AI
+- Apply the Cyber Kill Chain model to incident data
+- Build Diamond Model relationships from security data
+
+## Key Frameworks
+- **MITRE ATT&CK** — 14 tactics, techniques, procedures
+- **Cyber Kill Chain** — Reconnaissance through Actions on Objectives
+- **Diamond Model** — Adversary ↔ Capability ↔ Infrastructure ↔ Victim
+
+## Demo Script
+1. Feed health check: OSINT_THREAT_INTEL source distribution and freshness
+2. IOC taxonomy: GROUP BY IOC_TYPE with confidence analysis
+3. AI_CLASSIFY → ATT&CK tactics on THREAT_INTEL descriptions
+4. Kill chain phase mapping on SECURITY_INCIDENTS
+5. Full Diamond Model CTE pipeline
+
+## Files
+- Demo: `modules/03_ai_threat_intel/00_ti_fundamentals.sql`
+- Estimated time: 45 minutes
+
+---
+
+# Module 3B: Geopolitical Threat Intelligence (NEW)
+
+## Learning Objectives
+- Profile country-level cyber risk using composite scoring
+- Correlate threat feeds with geopolitical risk indicators
+- Build regional threat landscape assessments
+- Generate AI-powered geopolitical threat briefings
+
+## Key Data
+- **COUNTRY_RISK_INDEX** — 250 countries, 6 risk dimensions, AI assessments
+- **OSINT_THREAT_IPS** — 401 known malicious IPs from 5 external feeds
+- **THREAT_INTEL** — 7 named threat actors (APT28, APT29, Lazarus, etc.)
+
+## Demo Script
+1. Top 20 riskiest countries ranked by composite score
+2. NTILE(5) risk quintiles with window functions
+3. Threat actor → nation-state attribution via AI_CLASSIFY
+4. AI_COMPLETE country-specific threat briefings
+5. CREATE OR REPLACE VIEW for geopolitical risk dashboard
+
+## Exercise
+- `exercises/intermediate/exercise_05b_threat_intel_deep_dive.sql`
+- Estimated time: 30 minutes
+
+---
+
+# Module 3C: OSINT Analysis + AI Functions
+
+## Learning Objectives
+- Assess OSINT feed quality, freshness, and coverage
+- Analyze malicious URLs for phishing campaign indicators
+- Prioritize vulnerabilities using OSINT enrichment and ransomware flags
+- Correlate multiple OSINT sources in a single pipeline
+- Use AI_SENTIMENT (new!) and other AI functions for OSINT enrichment
 
 ## Key Concept: AI Functions in SQL
 All AI functions run directly in SQL — no external APIs, no data movement:
@@ -95,14 +153,16 @@ SELECT SNOWFLAKE.CORTEX.AI_CLASSIFY(
 ) FROM SECURITY_INCIDENTS LIMIT 10;
 ```
 
-## Demo: Auto-Triage Pipeline
-1. Classify incidents → extract IOCs → generate recommendations
-2. Compare AI triage vs human-assigned severity
-3. Demo: `modules/03_ai_threat_intel/01_ai_classify.sql` through `04_ai_complete.sql`
+## Demo Script
+1. Feed quality dashboard: source health, confidence distribution, overlap detection
+2. URL threat analysis: domain extraction, AI_CLASSIFY phishing categories
+3. Vulnerability intelligence: ransomware-linked CVEs, patch gap analysis
+4. Multi-source OSINT correlation: 4-CTE panorama across all feeds
+5. AI_SENTIMENT on threat descriptions + AI_COMPLETE FINTEL reports
 
-## Exercise
-- `exercises/advanced/exercise_08_ai_threat_triage.sql`
-- Estimated time: 25 minutes
+## Exercises
+- `exercises/advanced/exercise_08_ai_threat_triage.sql` (25 minutes)
+- `exercises/advanced/exercise_10_ti_analyst_capstone.sql` (30 minutes)
 
 ## Cost Awareness
 - AI functions consume credits per call
@@ -219,7 +279,9 @@ SELECT SNOWFLAKE.CORTEX.AI_CLASSIFY(
 ## Answer Keys
 - `exercises/answer_keys/answers_01_through_03.sql` (Beginner)
 - `exercises/answer_keys/answers_04_through_06.sql` (Intermediate)
+- `exercises/answer_keys/answers_05b.sql` (TI Deep Dive)
 - `exercises/answer_keys/answers_07_through_09.sql` (Advanced)
+- `exercises/answer_keys/answers_10.sql` (TI Analyst Capstone)
 
 ## Authentication
 - All connections use key-pair or browser SSO

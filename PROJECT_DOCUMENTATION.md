@@ -4,7 +4,7 @@
 **Date:** 2026-04-21  
 **Database:** ANALYTICS_DEV_DB.STAGING  
 **Warehouse:** INGEST | **Role:** ACCOUNTADMIN  
-**Total Project Size:** 53 files | 13,200+ lines of training content
+**Total Project Size:** 62 files | 16,800+ lines of training content
 
 ---
 
@@ -152,13 +152,14 @@ adpanalytsttraining/
 
 ### Google Slides Presentations
 
-Five slide decks created in Google Slides for instructor-led delivery:
+Six slide decks created in Google Slides for instructor-led delivery:
 
 | Deck | Slides | Content |
 |---|---|---|
 | Full Day Program | ~15 | Agenda, learning outcomes, module summaries, data architecture |
 | SQL for Security Analysts | ~12 | Tiered SQL instruction from basics through query plans |
 | AI-Powered Threat Intelligence | ~10 | AI_CLASSIFY, AI_EXTRACT, SUMMARIZE, AI_COMPLETE with pipelines |
+| **Threat Intelligence for Analysts** | ~15 | **TI lifecycle, MITRE ATT&CK, Kill Chain, Diamond Model, geopolitical risk, OSINT, capstone (NEW)** |
 | Dashboards and Value Demo | ~10 | KPI views, executive metrics, ROI framework, tool renewal case |
 | Quick Reference Card | ~8 | SQL cheat sheet, AI syntax, table relationships, CLI commands |
 
@@ -248,17 +249,20 @@ COUNTRY_RISK_INDEX ── (geopolitical context)
 | `04_time_series_analysis.sql` | Advanced | DATE_TRUNC, DATEDIFF, MTTR/MTTD, SLA compliance, trending |
 | `05_query_plans.sql` | Performance | EXPLAIN, partition pruning, clustering keys, QUERY_HISTORY |
 
-### Module 3: AI-Powered Threat Intelligence (4 files, 819 lines)
+### Module 3: AI-Powered Threat Intelligence (7 files, ~2,300 lines)
 
-**Target:** All levels  
-**Objective:** Use Cortex AI for automated triage, extraction, and reporting
+**Target:** All levels — expanded to 3.5 hours of dedicated TI content  
+**Objective:** TI tradecraft + Cortex AI for automated triage, extraction, and reporting
 
-| File | AI Function | Use Cases |
+| File | AI Function / Topic | Use Cases |
 |---|---|---|
+| `00_ti_fundamentals.sql` | TI Fundamentals (NEW) | Intelligence lifecycle, IOC taxonomy, MITRE ATT&CK mapping, Kill Chain, Diamond Model |
 | `01_ai_classify.sql` | AI_CLASSIFY | Auto-triage incidents, classify anomalies, smart triage pipeline |
 | `02_ai_extract.sql` | AI_EXTRACT | Pull IPs/domains/CVEs from text, extract→cross-reference pipeline |
 | `03_ai_summarize.sql` | SNOWFLAKE.CORTEX.SUMMARIZE | Daily briefings, shift handoffs, weekly threat landscape |
 | `04_ai_complete.sql` | AI_COMPLETE | Response playbooks, exec explanations, threat advisories |
+| `05_geopolitical_risk.sql` | Geopolitical TI (NEW) | Country risk profiling, geo-enrichment, regional landscape, AI briefings |
+| `06_osint_analysis.sql` | OSINT Analysis (NEW) | Feed quality, URL analysis, vuln intel, AI_SENTIMENT, multi-source correlation |
 
 ### Module 4: Dashboards & Reports (2 SQL + React app)
 
@@ -286,7 +290,7 @@ React dashboard components: ThreatOverview (pie/bar), IncidentTimeline (stacked 
 
 ## Exercises & Answer Keys
 
-### 9 Exercises Across 3 Tiers
+### 11 Exercises Across 3 Tiers
 
 Each exercise has 5 tasks with `-- YOUR ANSWER HERE` placeholders.
 
@@ -297,30 +301,35 @@ Each exercise has 5 tasks with `-- YOUR ANSWER HERE` placeholders.
 | 3 | `exercise_03_basic_aggregations.sql` | Beginner | AVG, SUM, COUNT, GROUP BY, HAVING |
 | 4 | `exercise_04_join_incidents_vulns.sql` | Intermediate | INNER/LEFT JOIN, 4-table join chain |
 | 5 | `exercise_05_cte_threat_correlation.sql` | Intermediate | Chained CTEs, OSINT cross-reference |
+| 5B | `exercise_05b_threat_intel_deep_dive.sql` | Intermediate (NEW) | IOC inventory, OSINT overlap, geo risk, ATT&CK classification |
 | 6 | `exercise_06_time_window_analysis.sql` | Intermediate | DATE_TRUNC, DATEDIFF, moving averages |
 | 7 | `exercise_07_anomaly_detection_pipeline.sql` | Advanced | Statistical baselines, z-scores, alert queue |
 | 8 | `exercise_08_ai_threat_triage.sql` | Advanced | AI_CLASSIFY, AI_EXTRACT, AI_COMPLETE pipeline |
 | 9 | `exercise_09_proactive_hunt_query.sql` | Advanced | Beaconing, lateral movement, exfiltration |
+| 10 | `exercise_10_ti_analyst_capstone.sql` | Advanced (NEW) | IOC enrichment, ATT&CK matrix, OSINT briefing, actor profiling, exec assessment |
 
-### 3 Answer Keys (instructor-only)
+### 5 Answer Keys (instructor-only)
 
 | File | Coverage | Lines |
 |---|---|---|
 | `answers_01_through_03.sql` | 15 beginner answers | 196 |
 | `answers_04_through_06.sql` | 15 intermediate answers | 404 |
+| `answers_05b.sql` | 5 TI deep dive answers (NEW) | ~180 |
 | `answers_07_through_09.sql` | 15 advanced answers | 652 |
+| `answers_10.sql` | 5 TI capstone answers (NEW) | ~344 |
 
 ---
 
 ## Snowflake Notebooks
 
-5 interactive notebooks mixing SQL, Python (matplotlib/plotly), and markdown:
+6 interactive notebooks mixing SQL, Python (matplotlib/plotly), and markdown:
 
 | Notebook | Content |
 |---|---|
 | `01_platform_tour.ipynb` | Environment setup, first queries, severity bar chart, table relationships |
 | `02_sql_security_analysis.ipynb` | CTEs, window functions, MTTR calculation, incident velocity chart, EXPLAIN |
 | `03_ai_threat_intel.ipynb` | AI_CLASSIFY, AI_EXTRACT, SUMMARIZE, AI_COMPLETE, full triage pipeline |
+| `03b_ti_analyst_workshop.ipynb` | IOC inventory, ATT&CK mapping, geopolitical risk, OSINT deep dive, AI_SENTIMENT, executive briefings (NEW) |
 | `04_dashboard_building.ipynb` | Pie charts, line charts, radar chart (industry benchmark), heatmap |
 | `05_value_metrics.ipynb` | SLA compliance trend, MTTR by severity, AI-generated executive report |
 
@@ -373,12 +382,16 @@ The dashboard uses mock data by default. Comments in `useSnowflakeData.ts` show 
 | 10:15-11:30 | Module 2: SQL for Security | Instructor-led tiered | CTEs, joins, window functions |
 | 11:30-12:00 | Exercises 2-3 (beginner) or 4-6 (intermediate) | Self-paced | Based on analyst level |
 | 12:00-1:00 | Lunch | -- | -- |
-| 1:00-2:00 | Module 3: AI Threat Intel | Live demo + notebook | AI_CLASSIFY triage, AI_COMPLETE playbooks |
-| 2:00-2:30 | Exercise 8: AI Threat Triage | Self-paced | Build triage pipeline |
-| 2:30-3:30 | Module 4: Dashboards | Instructor-led | KPI views, React dashboard tour |
-| 3:30-4:15 | Module 5: Value Demonstration | Discussion + demo | ROI metrics, AI executive report |
-| 4:15-4:45 | Exercise 9: Proactive Hunt | Advanced self-paced | Full threat hunt query |
-| 4:45-5:00 | Wrap-up | Discussion | Q&A, next steps |
+| 1:00-1:45 | **Module 3A: TI Fundamentals** | Instructor-led (NEW) | Intelligence lifecycle, MITRE ATT&CK, Kill Chain, Diamond Model |
+| 1:45-2:30 | **Module 3B: Geopolitical Threat Intel** | Instructor-led (NEW) | Country risk, geo-enrichment, regional landscape |
+| 2:30-3:00 | **Exercise 5B: TI Deep Dive** | Self-paced (NEW) | IOC inventory, OSINT overlap, risk ranking |
+| 3:00-3:45 | **Module 3C: OSINT Analysis + AI Functions** | Instructor-led (NEW) | Feed quality, URL analysis, AI_SENTIMENT, FINTEL reports |
+| 3:45-4:15 | Exercise 8: AI Threat Triage | Self-paced | Build AI triage pipeline |
+| 4:15-4:45 | Module 4+5: Dashboards & Value Demo | Instructor-led | KPI views, ROI metrics, AI executive report |
+| 4:45-5:15 | **Exercise 10: TI Analyst Capstone** | Self-paced (NEW) | IOC enrichment, ATT&CK matrix, actor profiling |
+| 5:15-5:30 | Wrap-up | Discussion | Q&A, next steps |
+
+**TI-dedicated time: ~3.5 hours** (Modules 3A+3B+3C + Exercises 5B+8+10)
 
 ### Tips for Mixed Skill Levels
 
