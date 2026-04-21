@@ -202,7 +202,7 @@ WITH suspicious_ips AS (
         COUNT(*)                    AS hit_count,
         MAX(event_timestamp)        AS last_seen
     FROM ANALYTICS_DEV_DB.STAGING.NETWORK_TRAFFIC
-    WHERE action = 'BLOCKED'
+    WHERE action = 'BLOCK'
        OR threat_category IS NOT NULL
     GROUP BY source_ip
     HAVING COUNT(*) >= 3
@@ -251,7 +251,7 @@ WITH ip_reputation AS (
         source_ip,
         COUNT(*)                    AS blocked_count
     FROM ANALYTICS_DEV_DB.STAGING.NETWORK_TRAFFIC
-    WHERE action = 'BLOCKED'
+    WHERE action = 'BLOCK'
     GROUP BY source_ip
 ),
 intel_match AS (
@@ -326,7 +326,7 @@ WHERE status IN ('Resolved', 'Contained')
 SELECT
     HOUR(event_timestamp)                       AS hour_of_day,
     COUNT(*)                                    AS event_count,
-    COUNT(CASE WHEN action = 'BLOCKED' THEN 1 END)
+    COUNT(CASE WHEN action = 'BLOCK' THEN 1 END)
                                                 AS blocked_count,
     COUNT(CASE WHEN threat_category IS NOT NULL THEN 1 END)
                                                 AS threat_count

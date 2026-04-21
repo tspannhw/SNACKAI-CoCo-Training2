@@ -340,7 +340,7 @@ ORDER BY severity, discovery_week;
 --    for the same entity_id. Which entity has the shortest gap?
 --
 -- 3. Create a running total of blocked network connections per day.
---    (WHERE action = 'BLOCKED', then SUM OVER ORDER BY date)
+--    (WHERE action = 'BLOCK', then SUM OVER ORDER BY date)
 --
 -- 4. Use DENSE_RANK to rank companies in CYBER_500_SCORES by total_score
 --    within each industry. Who's #1 in each industry?

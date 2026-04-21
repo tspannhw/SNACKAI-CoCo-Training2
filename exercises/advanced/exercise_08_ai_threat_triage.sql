@@ -90,7 +90,7 @@ USE SCHEMA STAGING;
 -- ─────────────────────────────────────────────────────────────────────────────
 -- TASK 5: Compare AI triage with human-assigned severity.
 -- HINT: Use AI_CLASSIFY to predict severity level from the description:
---       AI_CLASSIFY(description, ['CRITICAL','HIGH','MEDIUM','LOW'])
+--       AI_CLASSIFY(description, ['Critical','High','Medium','Low'])
 --       Then compare to the actual severity column.
 --       Show: incident_id, actual severity, AI-predicted severity,
 --             CASE WHEN they match THEN 'MATCH' ELSE 'MISMATCH' END.

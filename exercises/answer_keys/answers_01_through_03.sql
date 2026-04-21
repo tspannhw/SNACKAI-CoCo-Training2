@@ -128,7 +128,7 @@ SELECT
     bytes_sent,
     threat_category
 FROM ANALYTICS_DEV_DB.STAGING.NETWORK_TRAFFIC
-WHERE action = 'BLOCKED'
+WHERE action = 'BLOCK'
   AND bytes_sent > 10000
 ORDER BY bytes_sent DESC;
 

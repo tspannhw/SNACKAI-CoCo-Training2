@@ -83,7 +83,7 @@ threat_landscape AS (
 network_summary AS (
     SELECT
         COUNT(*)                                        AS total_events,
-        COUNT(CASE WHEN action = 'BLOCKED' THEN 1 END) AS blocked_events,
+        COUNT(CASE WHEN action = 'BLOCK' THEN 1 END) AS blocked_events,
         COUNT(CASE WHEN threat_category IS NOT NULL THEN 1 END)
                                                         AS threat_flagged_events
     FROM ANALYTICS_DEV_DB.STAGING.NETWORK_TRAFFIC

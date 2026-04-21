@@ -1,10 +1,10 @@
 # Cybersecurity Analyst Training Program
 ## Full Project Documentation
 
-**Date:** 2026-04-20  
+**Date:** 2026-04-21  
 **Database:** ANALYTICS_DEV_DB.STAGING  
 **Warehouse:** INGEST | **Role:** ACCOUNTADMIN  
-**Total Project Size:** 49 files | 11,071+ lines of training content
+**Total Project Size:** 53 files | 13,200+ lines of training content
 
 ---
 
@@ -138,6 +138,29 @@ adpanalytsttraining/
 └── slides/
     └── training_outline.md             # Instructor slide deck (228 lines)
 ```
+
+### Additional Files
+
+| File | Lines | Description |
+|---|---|---|
+| `STEP_BY_STEP_GUIDE.md` | 678 | Hands-on linear walkthrough — 9 steps from first query to AI executive report |
+| `EXAMPLES.md` | 819 | SQL cookbook with 20 real-world security query patterns for post-training reference |
+| `README.md` | 157 | Project overview, quick start, module descriptions |
+| `PROJECT_DOCUMENTATION.md` | 418+ | Full project reference (this file) |
+| `TEST_RESULTS.md` | 137 | Data load, view, and AI function verification results |
+| `VALIDATION_REPORT.md` | 129 | Per-file SQL validation results and issues found |
+
+### Google Slides Presentations
+
+Five slide decks created in Google Slides for instructor-led delivery:
+
+| Deck | Slides | Content |
+|---|---|---|
+| Full Day Program | ~15 | Agenda, learning outcomes, module summaries, data architecture |
+| SQL for Security Analysts | ~12 | Tiered SQL instruction from basics through query plans |
+| AI-Powered Threat Intelligence | ~10 | AI_CLASSIFY, AI_EXTRACT, SUMMARIZE, AI_COMPLETE with pipelines |
+| Dashboards and Value Demo | ~10 | KPI views, executive metrics, ROI framework, tool renewal case |
+| Quick Reference Card | ~8 | SQL cheat sheet, AI syntax, table relationships, CLI commands |
 
 ---
 

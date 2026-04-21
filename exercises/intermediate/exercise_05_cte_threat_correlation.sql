@@ -70,7 +70,7 @@ SET analysis_start = DATEADD('day', -$lookback_days, CURRENT_DATE());
 -- ─────────────────────────────────────────────────────────────────────────────
 -- TASK 4: CTE pipeline — suspicious IPs → threat intel → geo enrichment.
 -- HINT: CTE 1 = suspicious_ips: source_ips from NETWORK_TRAFFIC where
---               action = 'BLOCKED' or threat_category IS NOT NULL,
+--               action = 'BLOCK' or threat_category IS NOT NULL,
 --               with COUNT(*) as hit_count.
 --       CTE 2 = enriched_ips: LEFT JOIN suspicious_ips to THREAT_INTEL
 --               on source_ip = ioc_value.

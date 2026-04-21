@@ -63,7 +63,7 @@ SELECT
     COUNT(*)                                AS total_connections,
     SUM(bytes_sent)                         AS total_bytes_sent,
     SUM(bytes_received)                     AS total_bytes_received,
-    COUNT(CASE WHEN action = 'BLOCKED' THEN 1 END) AS blocked_count
+    COUNT(CASE WHEN action = 'BLOCK' THEN 1 END) AS blocked_count
 FROM ANALYTICS_DEV_DB.STAGING.NETWORK_TRAFFIC
 WHERE event_timestamp BETWEEN $analysis_start AND $analysis_end
 GROUP BY 1
@@ -102,7 +102,7 @@ ORDER BY 1;
 SELECT
     TIME_SLICE(incident_timestamp, 4, 'HOUR') AS shift_window,
     COUNT(*)                                  AS incident_count,
-    COUNT(CASE WHEN severity IN ('CRITICAL', 'HIGH') THEN 1 END) AS severe_count
+    COUNT(CASE WHEN severity IN ('Critical', 'High') THEN 1 END) AS severe_count
 FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
 WHERE incident_timestamp BETWEEN $analysis_start AND $analysis_end
 GROUP BY 1

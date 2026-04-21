@@ -1,6 +1,6 @@
 # SQL Validation Report
 ## Cybersecurity Analyst Training Program
-**Date:** 2026-04-20  
+**Date:** 2026-04-21  
 **Method:** Live execution of representative queries against ANALYTICS_DEV_DB.STAGING  
 **Status:** 30/30 executable files PASS, 1 N/A (CLI guide) — 0 failures
 
@@ -110,6 +110,7 @@
 | 5 | Incident severity/status UPPERCASE mismatch | Views, modules 4-5, answer keys, exercises | Data was UPPERCASE but SQL used mixed-case | Normalized incident data to mixed-case; updated views and module files |
 | 6 | `closed_at` all NULL — MTTR returns nothing | `ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS` | No resolution timestamps in training data | Populated 142 rows (Resolved + some Contained) with realistic offsets |
 | 7 | Network source_ips all unique — beaconing exercise empty | `ANALYTICS_DEV_DB.STAGING.NETWORK_TRAFFIC` | 2000 unique IPs, HAVING > 10 returns 0 | Added ~15% IP reuse to create detectable patterns |
+| 8 | Exercise hints use UPPERCASE for incident severity | `exercise_01`, `exercise_08` | Hints referenced `'CRITICAL'` but data is now mixed-case `'Critical'` | Updated hints to match actual data values |
 
 ---
 

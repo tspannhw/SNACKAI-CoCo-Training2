@@ -276,7 +276,7 @@ ORDER BY failed_attempts DESC;
 --    confidence_level = 'HIGH'?
 --
 -- 3. What are the top 10 destination ports in blocked network traffic?
---    (Hint: WHERE action = 'BLOCKED')
+--    (Hint: WHERE action = 'BLOCK')
 --
 -- 4. Calculate the average risk_score from ANOMALIES grouped by anomaly_type.
 --    Only show types with an average risk_score above 70.

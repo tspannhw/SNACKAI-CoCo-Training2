@@ -64,7 +64,7 @@ USE SCHEMA STAGING;
 
 -- ─────────────────────────────────────────────────────────────────────────────
 -- TASK 5: Find blocked network traffic with large data transfer.
--- HINT: WHERE action = 'BLOCKED' AND bytes_sent > 10000.
+-- HINT: WHERE action = 'BLOCK' AND bytes_sent > 10000.
 -- Show: log_id, event_timestamp, source_ip, destination_ip,
 --       bytes_sent, threat_category.
 -- ─────────────────────────────────────────────────────────────────────────────
