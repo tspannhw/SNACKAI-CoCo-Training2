@@ -58,7 +58,7 @@ SELECT
         || '. Description: ' || description
     ) AS response_playbook
 FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
-WHERE severity IN ('Critical', 'High')
+WHERE severity IN ('CRITICAL', 'HIGH')
 LIMIT 3;  -- COST CONTROL: limit rows during training
 
 -- ---------------------------------------------------------------------------
@@ -82,7 +82,7 @@ SELECT
            END
     ) AS executive_explanation
 FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
-WHERE severity = 'Critical'
+WHERE severity = 'CRITICAL'
 LIMIT 3;  -- COST CONTROL: limit rows during training
 
 -- ---------------------------------------------------------------------------
@@ -129,7 +129,7 @@ WITH incident_anomaly_pairs AS (
         a.description AS anomaly_desc
     FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS i
     CROSS JOIN ANALYTICS_DEV_DB.STAGING.ANOMALIES a
-    WHERE i.severity IN ('Critical', 'High')
+    WHERE i.severity IN ('CRITICAL', 'HIGH')
       AND a.risk_score >= 70
     LIMIT 5  -- COST CONTROL: limit pairs during training
 )

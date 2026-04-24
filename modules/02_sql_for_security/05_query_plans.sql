@@ -44,7 +44,7 @@ SELECT
     severity,
     incident_timestamp
 FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
-WHERE severity = 'Critical'
+WHERE severity = 'CRITICAL'
   AND incident_timestamp BETWEEN $analysis_start AND $analysis_end;
 -- WHAT TO LOOK FOR in the output:
 --   - "TableScan" nodes: shows which table is being read
@@ -64,7 +64,7 @@ INNER JOIN ANALYTICS_DEV_DB.STAGING.INCIDENT_VULNERABILITIES iv
     ON si.incident_id = iv.incident_id
 INNER JOIN ANALYTICS_DEV_DB.STAGING.VULNERABILITIES v
     ON iv.vuln_id = v.vuln_id
-WHERE si.severity = 'Critical';
+WHERE si.severity = 'CRITICAL';
 -- WHAT TO LOOK FOR:
 --   - Join type: HashJoin is common and efficient for large tables
 --   - Join order: Snowflake's optimizer picks the order, but check if
@@ -205,7 +205,7 @@ EXPLAIN
 WITH critical_incidents AS (
     SELECT incident_id
     FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
-    WHERE severity = 'Critical'
+    WHERE severity = 'CRITICAL'
       AND incident_timestamp BETWEEN $analysis_start AND $analysis_end
 ),
 high_cvss_vulns AS (

@@ -97,10 +97,10 @@ coverage_matrix AS (
     SELECT
         mitre_tactic,
         COUNT(*)                                    AS total_count,
-        COUNT_IF(severity = 'Critical')             AS critical_count,
-        COUNT_IF(severity = 'High')                 AS high_count,
-        COUNT_IF(severity = 'Medium')               AS medium_count,
-        COUNT_IF(severity = 'Low')                  AS low_count
+        COUNT_IF(severity = 'CRITICAL')             AS critical_count,
+        COUNT_IF(severity = 'HIGH')                 AS high_count,
+        COUNT_IF(severity = 'MEDIUM')               AS medium_count,
+        COUNT_IF(severity = 'LOW')                  AS low_count
     FROM classified_incidents
     GROUP BY mitre_tactic
 )
@@ -245,8 +245,8 @@ FROM actor_prompt;
 WITH incident_summary AS (
     SELECT
         COUNT(*)                                    AS total_incidents,
-        COUNT_IF(severity IN ('Critical', 'High'))  AS critical_high_count,
-        COUNT_IF(status = 'Open')                   AS open_count,
+        COUNT_IF(severity IN ('CRITICAL', 'HIGH'))  AS critical_high_count,
+        COUNT_IF(status = 'OPEN')                   AS open_count,
         LISTAGG(DISTINCT incident_type, ', ')
             WITHIN GROUP (ORDER BY incident_type)   AS incident_types
     FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS

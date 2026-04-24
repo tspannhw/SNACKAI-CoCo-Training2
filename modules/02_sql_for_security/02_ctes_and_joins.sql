@@ -121,7 +121,7 @@ INNER JOIN ANALYTICS_DEV_DB.STAGING.INCIDENT_VULNERABILITIES iv
     ON si.incident_id = iv.incident_id
 INNER JOIN ANALYTICS_DEV_DB.STAGING.VULNERABILITIES v
     ON iv.vuln_id = v.vuln_id
-WHERE si.severity IN ('Critical', 'High')
+WHERE si.severity IN ('CRITICAL', 'HIGH')
 ORDER BY si.incident_timestamp DESC, v.cvss_score DESC;
 
 -- Example 2b: Join incidents to anomalies via the link table
@@ -167,7 +167,7 @@ INNER JOIN ANALYTICS_DEV_DB.STAGING.VULNERABILITIES v
     ON iv.vuln_id = v.vuln_id
 INNER JOIN ANALYTICS_DEV_DB.STAGING.ASSETS a
     ON v.asset_id = a.asset_id
-WHERE si.severity = 'Critical'
+WHERE si.severity = 'CRITICAL'
   AND a.criticality = 'CRITICAL'
 ORDER BY v.cvss_score DESC;
 

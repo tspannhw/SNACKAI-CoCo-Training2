@@ -78,8 +78,8 @@ SELECT
     source_ip,
     description
 FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
-WHERE severity = 'Critical'
-  AND status = 'Open'
+WHERE severity = 'CRITICAL'
+  AND status = 'OPEN'
 ORDER BY incident_timestamp DESC
 LIMIT 20;
 ```
@@ -117,9 +117,9 @@ SELECT
     destination_ip,
     status
 FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
-WHERE severity IN ('Critical', 'High')
+WHERE severity IN ('CRITICAL', 'HIGH')
   AND incident_type IN ('Ransomware', 'Data Exfiltration', 'Privilege Escalation')
-  AND status != 'Resolved'
+  AND status != 'RESOLVED'
 ORDER BY incident_timestamp DESC
 LIMIT 25;
 ```
@@ -149,7 +149,7 @@ JOIN ANALYTICS_DEV_DB.STAGING.INCIDENT_VULNERABILITIES iv
     ON si.incident_id = iv.incident_id
 JOIN ANALYTICS_DEV_DB.STAGING.VULNERABILITIES v
     ON iv.vuln_id = v.vuln_id
-WHERE si.severity = 'Critical'
+WHERE si.severity = 'CRITICAL'
 ORDER BY v.cvss_score DESC
 LIMIT 25;
 ```
@@ -198,8 +198,8 @@ WITH critical_incidents AS (
         incident_timestamp,
         description
     FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
-    WHERE severity IN ('Critical', 'High')
-      AND status != 'Resolved'
+    WHERE severity IN ('CRITICAL', 'HIGH')
+      AND status != 'RESOLVED'
 ),
 linked_anomalies AS (
     SELECT
@@ -290,7 +290,7 @@ SELECT
     previous_severity,
     severity AS current_severity
 FROM user_incidents
-WHERE previous_severity = 'Medium' AND severity IN ('Critical', 'High')
+WHERE previous_severity = 'MEDIUM' AND severity IN ('CRITICAL', 'HIGH')
 ORDER BY incident_timestamp DESC
 LIMIT 15;
 ```
@@ -340,7 +340,7 @@ SELECT
     ROUND(AVG(DATEDIFF('hour', created_at, closed_at)), 1) AS avg_mttr_hours,
     ROUND(MEDIAN(DATEDIFF('hour', created_at, closed_at)), 1) AS median_mttr_hours
 FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
-WHERE status = 'Resolved'
+WHERE status = 'RESOLVED'
   AND closed_at IS NOT NULL
 GROUP BY severity
 ORDER BY avg_mttr_hours DESC;
@@ -357,7 +357,7 @@ WITH weekly_mttr AS (
         DATE_TRUNC('week', closed_at) AS resolve_week,
         ROUND(AVG(DATEDIFF('hour', created_at, closed_at)), 1) AS avg_mttr_hours
     FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
-    WHERE status = 'Resolved'
+    WHERE status = 'RESOLVED'
       AND closed_at IS NOT NULL
     GROUP BY resolve_week
 )
@@ -410,7 +410,7 @@ SELECT
         ['ip_address', 'domain', 'file_hash', 'cve_id']
     ) AS extracted_iocs
 FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
-WHERE severity = 'Critical'
+WHERE severity = 'CRITICAL'
   AND description IS NOT NULL
 LIMIT 10;
 ```
@@ -427,7 +427,7 @@ SELECT
     SNOWFLAKE.CORTEX.SUMMARIZE(investigation_notes) AS ai_summary
 FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
 WHERE investigation_notes IS NOT NULL
-  AND severity = 'Critical'
+  AND severity = 'CRITICAL'
 LIMIT 5;
 ```
 
@@ -450,7 +450,7 @@ SELECT
         || ' Provide a 5-step response playbook.'
     ) AS ai_playbook
 FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
-WHERE severity = 'Critical'
+WHERE severity = 'CRITICAL'
   AND description IS NOT NULL
 LIMIT 3;
 ```
@@ -472,7 +472,7 @@ WITH classified AS (
             ['Malware', 'Phishing', 'Data Leak', 'Brute Force', 'Insider Threat', 'Ransomware']
         ) AS ai_category
     FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
-    WHERE severity = 'Critical'
+    WHERE severity = 'CRITICAL'
       AND description IS NOT NULL
     LIMIT 5
 ),
@@ -520,7 +520,7 @@ SELECT
     MIN(DATEDIFF('hour', created_at, closed_at)) AS best_mttr_hours,
     MAX(DATEDIFF('hour', created_at, closed_at)) AS worst_mttr_hours
 FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
-WHERE status = 'Resolved'
+WHERE status = 'RESOLVED'
   AND closed_at IS NOT NULL
 GROUP BY severity;
 ```
@@ -603,7 +603,7 @@ WITH monthly_mttr AS (
         severity,
         ROUND(AVG(DATEDIFF('hour', created_at, closed_at)), 1) AS avg_mttr_hours
     FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
-    WHERE status = 'Resolved'
+    WHERE status = 'RESOLVED'
       AND closed_at IS NOT NULL
     GROUP BY resolve_month, severity
 )
@@ -635,10 +635,10 @@ This is a direct ROI metric for leadership.
 WITH stats AS (
     SELECT
         COUNT(*) AS total_incidents,
-        SUM(CASE WHEN severity = 'Critical' THEN 1 ELSE 0 END) AS critical_count,
-        SUM(CASE WHEN status = 'Resolved' THEN 1 ELSE 0 END) AS resolved_count,
+        SUM(CASE WHEN severity = 'CRITICAL' THEN 1 ELSE 0 END) AS critical_count,
+        SUM(CASE WHEN status = 'RESOLVED' THEN 1 ELSE 0 END) AS resolved_count,
         ROUND(AVG(CASE
-            WHEN status = 'Resolved' AND closed_at IS NOT NULL
+            WHEN status = 'RESOLVED' AND closed_at IS NOT NULL
             THEN DATEDIFF('hour', created_at, closed_at)
         END), 1) AS overall_mttr_hours
     FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS

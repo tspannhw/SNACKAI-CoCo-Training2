@@ -77,8 +77,8 @@ SELECT
     source_ip,
     description
 FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
-WHERE severity = 'Critical'
-AND status = 'Open'
+WHERE severity = 'CRITICAL'
+AND status = 'OPEN'
 ORDER BY incident_timestamp DESC;
 
 -- Example 2b: The IN operator — match against a list of values
@@ -89,7 +89,7 @@ SELECT
     severity,
     status
 FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
-WHERE severity IN ('Critical', 'High')
+WHERE severity IN ('CRITICAL', 'HIGH')
   AND incident_timestamp BETWEEN $analysis_start AND $analysis_end
 ORDER BY incident_timestamp DESC;
 
@@ -130,7 +130,7 @@ SELECT
     resolution
 FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
 WHERE resolution IS NULL
-  AND status NOT IN ('Resolved', 'Contained')
+  AND status NOT IN ('RESOLVED', 'CONTAINED')
 ORDER BY severity DESC, incident_timestamp ASC;
 
 -- =============================================================================
@@ -184,10 +184,10 @@ WHERE incident_timestamp BETWEEN $analysis_start AND $analysis_end;
 -- Scenario: "Give me a quick security posture snapshot."
 SELECT
     COUNT(*)                                                   AS total_incidents,
-    COUNT(CASE WHEN severity = 'Critical' THEN 1 END)         AS critical_count,
-    COUNT(CASE WHEN severity = 'High' THEN 1 END)             AS high_count,
-    COUNT(CASE WHEN status = 'Open' THEN 1 END)               AS open_count,
-    COUNT(CASE WHEN status IN ('Resolved', 'Contained') THEN 1 END)  AS closed_count
+    COUNT(CASE WHEN severity = 'CRITICAL' THEN 1 END)         AS critical_count,
+    COUNT(CASE WHEN severity = 'HIGH' THEN 1 END)             AS high_count,
+    COUNT(CASE WHEN status = 'OPEN' THEN 1 END)               AS open_count,
+    COUNT(CASE WHEN status IN ('RESOLVED', 'CONTAINED') THEN 1 END)  AS closed_count
 FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
 WHERE incident_timestamp BETWEEN $analysis_start AND $analysis_end;
 
@@ -213,7 +213,7 @@ FROM ANALYTICS_DEV_DB.STAGING.VULNERABILITIES;
 SELECT
     incident_type,
     COUNT(*)           AS incident_count,
-    COUNT(CASE WHEN severity = 'Critical' THEN 1 END) AS critical_count
+    COUNT(CASE WHEN severity = 'CRITICAL' THEN 1 END) AS critical_count
 FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
 WHERE incident_timestamp BETWEEN $analysis_start AND $analysis_end
 GROUP BY incident_type

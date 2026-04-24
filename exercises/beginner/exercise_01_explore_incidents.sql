@@ -43,7 +43,7 @@ USE SCHEMA STAGING;
 
 -- ─────────────────────────────────────────────────────────────────────────────
 -- TASK 3: Find all incidents with CRITICAL severity.
--- HINT: Use WHERE severity = 'Critical'. Show incident_id, incident_type,
+-- HINT: Use WHERE severity = 'CRITICAL'. Show incident_id, incident_type,
 --       incident_timestamp, and status.
 -- Expected output: All CRITICAL-severity rows with those 4 columns.
 -- ─────────────────────────────────────────────────────────────────────────────

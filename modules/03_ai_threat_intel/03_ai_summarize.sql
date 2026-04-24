@@ -44,7 +44,7 @@ SELECT
     SNOWFLAKE.CORTEX.SUMMARIZE(investigation_notes) AS handoff_summary
 FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
 WHERE investigation_notes IS NOT NULL
-  AND status IN ('Open', 'In Progress')
+  AND status IN ('OPEN', 'INVESTIGATING')
 LIMIT 5;  -- COST CONTROL: limit rows during training
 
 -- ---------------------------------------------------------------------------
@@ -183,7 +183,7 @@ SELECT
         description || ' Investigation: ' || COALESCE(investigation_notes, 'None')
     ) AS full_summary
 FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
-WHERE severity IN ('Critical', 'High')
+WHERE severity IN ('CRITICAL', 'HIGH')
 LIMIT 5;  -- COST CONTROL: limit rows during training
 
 -- =============================================================================

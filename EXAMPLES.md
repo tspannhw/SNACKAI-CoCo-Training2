@@ -24,8 +24,8 @@ WITH open_critical AS (
         i.source_ip,
         i.user_id
     FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS i
-    WHERE i.severity  = 'Critical'
-      AND i.status    = 'Open'
+    WHERE i.severity  = 'CRITICAL'
+      AND i.status    = 'OPEN'
 )
 SELECT
     oc.incident_id,
@@ -87,10 +87,10 @@ WHERE closed_at IS NOT NULL
 GROUP BY severity
 ORDER BY
     CASE severity
-        WHEN 'Critical' THEN 1
-        WHEN 'High'     THEN 2
-        WHEN 'Medium'   THEN 3
-        WHEN 'Low'      THEN 4
+        WHEN 'CRITICAL' THEN 1
+        WHEN 'HIGH'     THEN 2
+        WHEN 'MEDIUM'   THEN 3
+        WHEN 'LOW'      THEN 4
     END;
 ```
 
@@ -335,7 +335,7 @@ SELECT
 FROM traffic_by_country t
 JOIN ANALYTICS_DEV_DB.STAGING.COUNTRY_RISK_INDEX c
     ON t.country = c.country_name
-WHERE c.risk_level IN ('High', 'Critical')
+WHERE c.risk_level IN ('HIGH', 'CRITICAL')
 ORDER BY c.composite_risk_score DESC;
 ```
 
@@ -505,7 +505,7 @@ WITH classified AS (
              'Low - Informational']
         ) AS ai_severity
     FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
-    WHERE status = 'Open'
+    WHERE status = 'OPEN'
     LIMIT 20
 ),
 extracted AS (
@@ -554,7 +554,7 @@ WITH recent_critical AS (
             ' --- '
         ) WITHIN GROUP (ORDER BY incident_timestamp DESC) AS combined_text
     FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
-    WHERE severity IN ('Critical', 'High')
+    WHERE severity IN ('CRITICAL', 'HIGH')
       AND incident_timestamp >= DATEADD('day', -7, CURRENT_TIMESTAMP())
     LIMIT 50
 )
@@ -584,7 +584,7 @@ WITH extracted AS (
             ['ip_address', 'domain', 'file_hash', 'url']
         ) AS iocs
     FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
-    WHERE status IN ('Open', 'Investigating')
+    WHERE status IN ('OPEN', 'INVESTIGATING')
     LIMIT 30
 ),
 flattened AS (
@@ -656,7 +656,7 @@ FROM weekly_mttr
 ORDER BY week_start DESC;
 ```
 
-**Customize:** Add a `WHERE severity = 'Critical'` inside the CTE to track MTTR
+**Customize:** Add a `WHERE severity = 'CRITICAL'` inside the CTE to track MTTR
 trends for a specific severity tier.
 
 ---
@@ -677,7 +677,7 @@ WITH vuln_score AS (
 ),
 incident_score AS (
     SELECT ROUND(
-        100.0 * SUM(CASE WHEN status = 'Resolved' THEN 1 ELSE 0 END)
+        100.0 * SUM(CASE WHEN status = 'RESOLVED' THEN 1 ELSE 0 END)
         / NULLIF(COUNT(*), 0),
         1
     ) AS pct_resolved
@@ -769,9 +769,9 @@ executive summary suitable for email or slides.
 WITH kpis AS (
     SELECT
         (SELECT COUNT(*) FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
-         WHERE status = 'Open')                                       AS open_incidents,
+         WHERE status = 'OPEN')                                       AS open_incidents,
         (SELECT COUNT(*) FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
-         WHERE severity = 'Critical' AND status = 'Open')             AS critical_open,
+         WHERE severity = 'CRITICAL' AND status = 'OPEN')             AS critical_open,
         (SELECT COUNT(*) FROM ANALYTICS_DEV_DB.STAGING.VULNERABILITIES
          WHERE severity = 'CRITICAL' AND remediation_status <> 'Remediated') AS unpatched_critical,
         (SELECT ROUND(AVG(DATEDIFF('hour', created_at, closed_at)), 1)

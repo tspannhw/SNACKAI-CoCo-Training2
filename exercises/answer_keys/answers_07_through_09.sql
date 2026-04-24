@@ -269,7 +269,7 @@ SELECT
         || 'Response actions:'
     )                               AS ai_recommendations
 FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
-WHERE severity = 'Critical'
+WHERE severity = 'CRITICAL'
   AND description IS NOT NULL
 LIMIT 5;  -- COST CONTROL
 
@@ -283,7 +283,7 @@ WITH base_incidents AS (
         severity,
         status
     FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
-    WHERE severity IN ('Critical', 'High')
+    WHERE severity IN ('CRITICAL', 'HIGH')
       AND description IS NOT NULL
     LIMIT 5
 ),

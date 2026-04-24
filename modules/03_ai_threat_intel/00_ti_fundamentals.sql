@@ -280,10 +280,10 @@ WITH incident_tactics AS (
 SELECT
     attack_tactic,
     COUNT(*)                                                          AS incident_count,
-    SUM(CASE WHEN severity = 'Critical' THEN 1 ELSE 0 END)           AS critical_count,
-    SUM(CASE WHEN severity = 'High'     THEN 1 ELSE 0 END)           AS high_count,
-    SUM(CASE WHEN severity = 'Medium'   THEN 1 ELSE 0 END)           AS medium_count,
-    SUM(CASE WHEN severity = 'Low'      THEN 1 ELSE 0 END)           AS low_count
+    SUM(CASE WHEN severity = 'CRITICAL' THEN 1 ELSE 0 END)           AS critical_count,
+    SUM(CASE WHEN severity = 'HIGH'     THEN 1 ELSE 0 END)           AS high_count,
+    SUM(CASE WHEN severity = 'MEDIUM'   THEN 1 ELSE 0 END)           AS medium_count,
+    SUM(CASE WHEN severity = 'LOW'      THEN 1 ELSE 0 END)           AS low_count
 FROM incident_tactics
 GROUP BY attack_tactic
 ORDER BY critical_count DESC, incident_count DESC;
@@ -348,10 +348,10 @@ WITH kill_chain_mapped AS (
 SELECT
     kill_chain_phase,
     COUNT(*)                                                          AS total_incidents,
-    SUM(CASE WHEN severity = 'Critical' THEN 1 ELSE 0 END)           AS critical,
-    SUM(CASE WHEN severity = 'High'     THEN 1 ELSE 0 END)           AS high,
-    SUM(CASE WHEN severity = 'Medium'   THEN 1 ELSE 0 END)           AS medium,
-    SUM(CASE WHEN severity = 'Low'      THEN 1 ELSE 0 END)           AS low,
+    SUM(CASE WHEN severity = 'CRITICAL' THEN 1 ELSE 0 END)           AS critical,
+    SUM(CASE WHEN severity = 'HIGH'     THEN 1 ELSE 0 END)           AS high,
+    SUM(CASE WHEN severity = 'MEDIUM'   THEN 1 ELSE 0 END)           AS medium,
+    SUM(CASE WHEN severity = 'LOW'      THEN 1 ELSE 0 END)           AS low,
     COUNT(DISTINCT affected_asset)                                    AS unique_assets_hit
 FROM kill_chain_mapped
 GROUP BY kill_chain_phase
@@ -516,7 +516,7 @@ victim_incidents AS (
         affected_asset
     FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
     WHERE incident_timestamp BETWEEN $analysis_start AND $analysis_end
-      AND severity IN ('Critical', 'High')
+      AND severity IN ('CRITICAL', 'HIGH')
 ),
 diamond AS (
     -- Combine: adversary → infrastructure → victim (via IP overlap)

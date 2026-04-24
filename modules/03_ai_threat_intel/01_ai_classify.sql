@@ -112,9 +112,9 @@ SELECT
     incident_type,
     ai_triage_label,
     CASE
-        WHEN human_severity = 'Critical' AND ai_triage_label != 'Critical Security Event'
+        WHEN human_severity = 'CRITICAL' AND ai_triage_label != 'Critical Security Event'
             THEN 'REVIEW: AI disagrees with critical rating'
-        WHEN human_severity = 'Low' AND ai_triage_label = 'Critical Security Event'
+        WHEN human_severity = 'LOW' AND ai_triage_label = 'Critical Security Event'
             THEN 'REVIEW: AI escalates low-severity incident'
         ELSE 'Agreement'
     END AS triage_comparison

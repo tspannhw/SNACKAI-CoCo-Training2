@@ -21,14 +21,14 @@ WITH incident_score AS (
     -- Lower open critical/high incidents = better score
     SELECT
         COUNT(*) AS total_incidents,
-    COUNT_IF(severity = 'Critical' AND status NOT IN ('Resolved', 'Contained')) AS open_critical,
-    COUNT_IF(severity = 'High' AND status NOT IN ('Resolved', 'Contained')) AS open_high,
-    COUNT_IF(status IN ('Resolved', 'Contained'))::FLOAT
+    COUNT_IF(severity = 'CRITICAL' AND status NOT IN ('RESOLVED', 'CONTAINED')) AS open_critical,
+    COUNT_IF(severity = 'HIGH' AND status NOT IN ('RESOLVED', 'CONTAINED')) AS open_high,
+    COUNT_IF(status IN ('RESOLVED', 'CONTAINED'))::FLOAT
             / NULLIF(COUNT(*), 0) * 100 AS resolution_rate,
         -- Score: start at 100, deduct for open critical/high
         GREATEST(0, 100
-    - (COUNT_IF(severity = 'Critical' AND status NOT IN ('Resolved', 'Contained')) * 10)
-    - (COUNT_IF(severity = 'High' AND status NOT IN ('Resolved', 'Contained')) * 5)
+    - (COUNT_IF(severity = 'CRITICAL' AND status NOT IN ('RESOLVED', 'CONTAINED')) * 10)
+    - (COUNT_IF(severity = 'HIGH' AND status NOT IN ('RESOLVED', 'CONTAINED')) * 5)
         ) AS incident_posture_score
     FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
 ),
@@ -148,9 +148,9 @@ WITH monthly_incidents AS (
     SELECT
         DATE_TRUNC('MONTH', incident_timestamp)::DATE AS month_start,
         COUNT(*) AS total_incidents,
-        COUNT_IF(severity = 'Critical') AS critical_incidents,
-        COUNT_IF(severity = 'High') AS high_incidents,
-        COUNT_IF(status IN ('Resolved', 'Contained'))::FLOAT
+        COUNT_IF(severity = 'CRITICAL') AS critical_incidents,
+        COUNT_IF(severity = 'HIGH') AS high_incidents,
+        COUNT_IF(status IN ('RESOLVED', 'CONTAINED'))::FLOAT
             / NULLIF(COUNT(*), 0) * 100 AS resolution_rate
     FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
     GROUP BY 1

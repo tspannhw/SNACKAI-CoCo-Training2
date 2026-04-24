@@ -317,7 +317,7 @@ SELECT
                                                 AS max_mttr_hours,
     COUNT(*)                                    AS resolved_count
 FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
-WHERE status IN ('Resolved', 'Contained')
+WHERE status IN ('RESOLVED', 'CONTAINED')
   AND closed_at IS NOT NULL
   AND incident_timestamp >= $analysis_start;
 
@@ -362,10 +362,10 @@ ORDER BY incident_date;
 WITH this_week AS (
     SELECT
         COUNT(*)                                    AS incident_count,
-        COUNT(CASE WHEN severity = 'Critical' THEN 1 END)
+        COUNT(CASE WHEN severity = 'CRITICAL' THEN 1 END)
                                                     AS critical_count,
         AVG(CASE
-            WHEN status IN ('Resolved', 'Contained') AND closed_at IS NOT NULL
+            WHEN status IN ('RESOLVED', 'CONTAINED') AND closed_at IS NOT NULL
             THEN DATEDIFF('hour', incident_timestamp, closed_at)
         END)                                        AS avg_mttr_hours
     FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
@@ -374,10 +374,10 @@ WITH this_week AS (
 last_week AS (
     SELECT
         COUNT(*)                                    AS incident_count,
-        COUNT(CASE WHEN severity = 'Critical' THEN 1 END)
+        COUNT(CASE WHEN severity = 'CRITICAL' THEN 1 END)
                                                     AS critical_count,
         AVG(CASE
-            WHEN status IN ('Resolved', 'Contained') AND closed_at IS NOT NULL
+            WHEN status IN ('RESOLVED', 'CONTAINED') AND closed_at IS NOT NULL
             THEN DATEDIFF('hour', incident_timestamp, closed_at)
         END)                                        AS avg_mttr_hours
     FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS

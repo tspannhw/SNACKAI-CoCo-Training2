@@ -44,7 +44,7 @@ WITH weekly_mttr AS (
         MEDIAN(DATEDIFF('hour', incident_timestamp, closed_at))
                                                         AS median_hours_to_resolve
     FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
-    WHERE status IN ('Resolved', 'Contained')
+    WHERE status IN ('RESOLVED', 'CONTAINED')
       AND closed_at IS NOT NULL
       AND incident_timestamp >= $baseline_start
     GROUP BY incident_week
@@ -77,7 +77,7 @@ WITH period_mttr AS (
         END                                             AS period_label,
         DATEDIFF('hour', incident_timestamp, closed_at) AS hours_to_resolve
     FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
-    WHERE status IN ('Resolved', 'Contained')
+    WHERE status IN ('RESOLVED', 'CONTAINED')
       AND closed_at IS NOT NULL
       AND incident_timestamp >= $baseline_start
 )
@@ -192,7 +192,7 @@ incident_counts AS (
         DATE_TRUNC('month', closed_at)::DATE            AS close_month,
         COUNT(*)                                        AS incidents_resolved
     FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
-    WHERE status IN ('Resolved', 'Contained')
+    WHERE status IN ('RESOLVED', 'CONTAINED')
       AND closed_at BETWEEN $current_start AND $current_end
     GROUP BY close_month
 )
@@ -238,7 +238,7 @@ incident_score AS (
             * 100.0 / 168)), 1
         )                                               AS response_score
     FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
-    WHERE status IN ('Resolved', 'Contained')
+    WHERE status IN ('RESOLVED', 'CONTAINED')
       AND closed_at IS NOT NULL
       AND incident_timestamp BETWEEN $current_start AND $current_end
 ),

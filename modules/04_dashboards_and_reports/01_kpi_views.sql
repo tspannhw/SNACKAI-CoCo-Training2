@@ -26,7 +26,7 @@ WITH closed_incidents AS (
         closed_at,
         TIMESTAMPDIFF('HOUR', incident_timestamp, closed_at) AS hours_to_resolve
     FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
-    WHERE status IN ('Resolved', 'Contained')
+    WHERE status IN ('RESOLVED', 'CONTAINED')
       AND closed_at IS NOT NULL
 ),
 mttr_by_severity AS (
@@ -72,10 +72,10 @@ WITH daily_counts AS (
     SELECT
         DATE_TRUNC('DAY', incident_timestamp)::DATE AS incident_date,
         COUNT(*) AS daily_incident_count,
-    COUNT_IF(severity = 'Critical') AS daily_critical_count,
-    COUNT_IF(severity = 'High') AS daily_high_count,
-        COUNT_IF(severity = 'Medium') AS daily_medium_count,
-        COUNT_IF(severity = 'Low') AS daily_low_count
+    COUNT_IF(severity = 'CRITICAL') AS daily_critical_count,
+    COUNT_IF(severity = 'HIGH') AS daily_high_count,
+        COUNT_IF(severity = 'MEDIUM') AS daily_medium_count,
+        COUNT_IF(severity = 'LOW') AS daily_low_count
     FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
     GROUP BY 1
 ),
@@ -141,8 +141,8 @@ WITH open_critical_incidents AS (
         destination_ip,
         description
     FROM ANALYTICS_DEV_DB.STAGING.SECURITY_INCIDENTS
-WHERE severity IN ('Critical', 'High')
-AND status NOT IN ('Resolved', 'Contained')
+WHERE severity IN ('CRITICAL', 'HIGH')
+AND status NOT IN ('RESOLVED', 'CONTAINED')
 ),
 open_critical_vulns AS (
     SELECT
