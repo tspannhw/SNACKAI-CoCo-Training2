@@ -101,9 +101,11 @@ cmd_start() {
         return
     fi
 
-    (cd "$DASHBOARD_DIR" && npm start &)
-    echo $! > "$DASHBOARD_PID_FILE"
-    log_ok "Dashboard started (PID: $(cat "$DASHBOARD_PID_FILE"))"
+    cd "$DASHBOARD_DIR" && npm start &
+    local dash_pid=$!
+    cd "$PROJECT_DIR"
+    echo "$dash_pid" > "$DASHBOARD_PID_FILE"
+    log_ok "Dashboard started (PID: ${dash_pid})"
     log_info "Open http://localhost:3000 in your browser"
 }
 
